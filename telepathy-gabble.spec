@@ -36,7 +36,7 @@ BuildRequires:	pkgconfig(sqlite3)
 BuildRequires:	pkgconfig(telepathy-glib) >= 0.17.2
 BuildRequires:	rootcerts
 BuildRequires:	libxslt-proc
-BuildRequires:	pkgconfig(python2)
+BuildRequires:	python
 Requires:	telepathy-filesystem
 
 %description
@@ -59,7 +59,7 @@ chats and voice calls.
 %autosetup -p1
 
 %build
-export PYTHON=%{__python2}
+export PYTHON=%{__python}
 %configure --with-ca-certificates=%{_sysconfdir}/pki/tls/certs/ca-bundle.crt
 %make_build
 
